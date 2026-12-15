@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Refranes de la Abuela — IMPRÍMELO · Print &amp; Design Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --papel:#f7f1e3;
+    --papel-2:#efe6d0;
+    --tinta:#16283f;
+    --sello:#cf3a2b;
+    --sombra:7px 7px 0 var(--tinta);
+    --sombra-sm:4px 4px 0 var(--tinta);
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--papel);
+    color:var(--tinta);
+    font-family:"Archivo", system-ui, sans-serif;
+    font-size:17px;
+    line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  img{ display:block; max-width:100%; }
+  a{ color:inherit; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 20px; }
+
+  /* ---------- Masthead de taller ---------- */
+  .masthead{ padding-top:26px; text-align:center; }
+  .mast-top{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-family:"Space Mono", monospace; font-size:.78rem; letter-spacing:.14em;
+    text-transform:uppercase; padding-bottom:10px;
+  }
+  .rule-double{ border-top:4px solid var(--tinta); position:relative; }
+  .rule-double::after{
+    content:""; position:absolute; left:0; right:0; top:3px; border-top:1.5px solid var(--tinta);
+  }
+  .brand{
+    font-family:"Archivo Black", sans-serif;
+    font-size:clamp(3.2rem, 11vw, 7.2rem);
+    line-height:.95; letter-spacing:-.01em;
+    margin:18px 0 4px; text-transform:uppercase;
+  }
+  .brand .punto{ color:var(--sello); }
+  .brand-sub{
+    font-family:"Space Mono", monospace; font-size:clamp(.8rem,2.4vw,1.05rem);
+    letter-spacing:.3em; text-transform:uppercase; margin:0 0 6px;
+  }
+  .brand-loc{
+    font-family:"Space Mono", monospace; font-size:.85rem; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--sello); font-weight:700; margin:0 0 18px;
+  }
+  .rule-double-b{ border-bottom:4px solid var(--tinta); position:relative; }
+  .rule-double-b::after{
+    content:""; position:absolute; left:0; right:0; bottom:3px; border-bottom:1.5px solid var(--tinta);
+  }
+  nav.indice{
+    display:flex; flex-wrap:wrap; gap:4px 26px; justify-content:center;
+    padding:12px 0 14px;
+    font-family:"Space Mono", monospace; font-size:.82rem; letter-spacing:.1em; text-transform:uppercase;
+  }
+  nav.indice a{ text-decoration:none; padding:8px 2px; min-height:36px; display:inline-flex; align-items:center; }
+  nav.indice a:hover{ color:var(--sello); text-decoration:underline; text-underline-offset:4px; }
+
+  /* ---------- Hero ---------- */
+  .hero{ padding-top:34px; padding-bottom:10px; }
+  .hero-grid{ display:grid; grid-template-columns:1.05fr .95fr; gap:34px; align-items:stretch; }
+  .hero-copy{ display:flex; flex-direction:column; justify-content:center; }
+  .hero-kicker{
+    font-family:"Space Mono", monospace; font-size:.8rem; letter-spacing:.22em;
+    text-transform:uppercase; color:var(--sello); font-weight:700; margin:0 0 14px;
+  }
+  .hero h1{
+    font-family:"Archivo Black", sans-serif; text-transform:uppercase;
+    font-size:clamp(2.1rem, 5.2vw, 3.6rem); line-height:1.02; margin:0 0 18px;
+  }
+  .hero h1 .rojo{ color:var(--sello); }
+  .hero p.lede{ font-size:1.12rem; margin:0 0 26px; max-width:34ch; }
+  .hero-foto{
+    border:3px solid var(--tinta); box-shadow:var(--sombra); background:var(--tinta);
+    position:relative; overflow:hidden; min-height:420px;
+  }
+  .hero-foto img{ width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }
+  .sello{
+    position:absolute; right:16px; bottom:16px; z-index:2;
+    width:118px; height:118px; border-radius:50%;
+    border:3px solid var(--sello); color:var(--sello);
+    background:rgba(247,241,227,.92);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; transform:rotate(-10deg);
+    font-family:"Space Mono", monospace; font-weight:700;
+    font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; line-height:1.35;
+    padding:10px;
+  }
+  .sello strong{ font-size:1.05rem; letter-spacing:.02em; }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    background:var(--sello); color:#fff; text-decoration:none;
+    font-family:"Archivo Black", sans-serif; text-transform:uppercase; letter-spacing:.03em;
+    font-size:1.02rem; padding:16px 26px; min-height:52px;
+    border:3px solid var(--tinta); box-shadow:var(--sombra-sm);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover{ transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--tinta); }
+  .btn:active{ transform:translate(2px,2px); box-shadow:2px 2px 0 var(--tinta); }
+  .btn.tinta{ background:var(--tinta); }
+  .hero-cta{ display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
+  .hero-nota{ font-family:"Space Mono", monospace; font-size:.8rem; letter-spacing:.05em; }
+
+  /* Proceso en 4 pasos */
+  .proceso{
+    margin-top:38px; border:3px solid var(--tinta); background:var(--papel-2);
+    box-shadow:var(--sombra); padding:22px 22px 8px;
+  }
+  .proceso h2{
+    font-family:"Space Mono", monospace; font-size:.82rem; letter-spacing:.22em;
+    text-transform:uppercase; margin:0 0 16px; color:var(--sello);
+  }
+  .pasos{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; list-style:none; margin:0; padding:0; }
+  .pasos li{ border-top:3px solid var(--tinta); padding-top:12px; }
+  .pasos .num{
+    font-family:"Archivo Black", sans-serif; font-size:1.7rem; color:var(--sello); display:block; line-height:1;
+  }
+  .pasos strong{ display:block; margin:6px 0 4px; font-size:1rem; }
+  .pasos p{ margin:0 0 14px; font-size:.92rem; }
+
+  /* ---------- Secciones numeradas ---------- */
+  section.bloque{ padding-top:56px; padding-bottom:8px; }
+  .sec-head{ display:flex; align-items:baseline; gap:18px; border-bottom:3px solid var(--tinta); padding-bottom:10px; margin-bottom:28px; flex-wrap:wrap; }
+  .sec-num{
+    font-family:"Space Mono", monospace; font-weight:700; color:var(--sello);
+    font-size:1rem; letter-spacing:.14em; white-space:nowrap;
+  }
+  .sec-head h2{
+    font-family:"Archivo Black", sans-serif; text-transform:uppercase;
+    font-size:clamp(1.6rem, 4vw, 2.5rem); line-height:1.05; margin:0;
+  }
+  .sec-head .sec-nota{ margin-left:auto; font-family:"Space Mono", monospace; font-size:.8rem; letter-spacing:.06em; }
+
+  /* ---------- Tabla de precios de taller ---------- */
+  .precios{
+    border:3px solid var(--tinta); box-shadow:var(--sombra); background:#fffdf6;
+    padding:10px 26px 16px;
+  }
+  .precios ul{ list-style:none; margin:0; padding:0; }
+  .precios li{
+    display:flex; align-items:baseline; gap:10px; padding:13px 0;
+    border-bottom:1.5px dashed rgba(22,40,63,.45);
+  }
+  .precios li:last-child{ border-bottom:none; }
+  .precios .item{ font-weight:600; font-size:1.05rem; }
+  .precios .detalle{ font-size:.88rem; opacity:.75; }
+  .precios .puntos{ flex:1; border-bottom:2px dotted rgba(22,40,63,.5); transform:translateY(-4px); min-width:20px; }
+  .precios .precio{
+    font-family:"Space Mono", monospace; font-weight:700; font-size:1.12rem; white-space:nowrap;
+  }
+  .precios .precio .desde{ font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--sello); margin-right:6px; }
+  .precios-cols{ display:grid; grid-template-columns:1fr 1fr; gap:0 44px; }
+
+  /* ---------- Colecciones ---------- */
+  .colecciones{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+  .tarjeta{
+    border:3px solid var(--tinta); background:#fffdf6; box-shadow:var(--sombra-sm);
+    display:flex; flex-direction:column; overflow:hidden;
+  }
+  .tarjeta .foto{ border-bottom:3px solid var(--tinta); overflow:hidden; aspect-ratio:3/2; background:var(--papel-2); }
+  .tarjeta .foto img{ width:100%; height:100%; object-fit:cover; }
+  .tarjeta .foto.vertical{ aspect-ratio:4/4.4; }
+  .tarjeta .cuerpo{ padding:16px 18px 18px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .tarjeta h3{
+    font-family:"Archivo Black", sans-serif; text-transform:uppercase;
+    font-size:1.18rem; line-height:1.15; margin:0;
+  }
+  .tarjeta p{ margin:0; font-size:.95rem; }
+  .conteo{
+    align-self:flex-start; font-family:"Space Mono", monospace; font-weight:700;
+    font-size:.78rem; letter-spacing:.1em; text-transform:uppercase;
+    background:var(--tinta); color:var(--papel); padding:5px 10px;
+  }
+  .conteo.rojo{ background:var(--sello); }
+  .tarjeta.ancha{ grid-column:span 2; }
+  .tarjeta.ancha .foto{ aspect-ratio:16/8.2; }
+  .mini-fila{ display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-top:6px; }
+  .mini-fila figure{ margin:0; border:2px solid var(--tinta); overflow:hidden; aspect-ratio:1/1; background:var(--papel-2); }
+  .mini-fila img{ width:100%; height:100%; object-fit:cover; }
+  .mini-fila figcaption{ display:none; }
+
+  /* ---------- Galería ---------- */
+  .galeria{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+  .galeria figure{
+    margin:0; border:3px solid var(--tinta); background:#fffdf6; box-shadow:var(--sombra-sm); overflow:hidden;
+  }
+  .galeria .g-foto{ aspect-ratio:3/3.4; overflow:hidden; border-bottom:3px solid var(--tinta); background:var(--papel-2); }
+  .galeria .g-foto img{ width:100%; height:100%; object-fit:cover; }
+  .galeria figcaption{
+    font-family:"Space Mono", monospace; font-size:.76rem; letter-spacing:.06em;
+    text-transform:uppercase; padding:9px 12px;
+  }
+  .banner-ancho{
+    margin:0 0 26px; border:3px solid var(--tinta); box-shadow:var(--sombra-sm); overflow:hidden;
+  }
+  .banner-ancho img{ width:100%; height:auto; }
+
+  /* ---------- Para tu negocio ---------- */
+  .negocio{ display:grid; grid-template-columns:repeat(4,1fr); gap:26px; }
+  .negocio .tarjeta .foto{ aspect-ratio:3/2.4; }
+  .negocio .precio-linea{
+    margin-top:auto; padding-top:10px; border-top:2px dotted rgba(22,40,63,.5);
+    display:flex; justify-content:space-between; align-items:baseline;
+  }
+  .negocio .precio-linea .precio{ font-family:"Space Mono", monospace; font-weight:700; font-size:1.25rem; }
+  .negocio .precio-linea .unidad{ font-family:"Space Mono", monospace; font-size:.74rem; letter-spacing:.06em; text-transform:uppercase; opacity:.75; }
+
+  /* ---------- Cierre de pedido ---------- */
+  .cierre{
+    margin:56px 0 60px; border:3px solid var(--tinta); background:var(--tinta); color:var(--papel);
+    box-shadow:8px 8px 0 var(--sello); padding:38px 34px;
+    display:grid; grid-template-columns:1.2fr .8fr; gap:30px; align-items:center;
+  }
+  .cierre h2{
+    font-family:"Archivo Black", sans-serif; text-transform:uppercase;
+    font-size:clamp(1.7rem,4vw,2.6rem); line-height:1.05; margin:0 0 14px;
+  }
+  .cierre h2 .rojo{ color:#ff7a6b; }
+  .cierre p{ margin:0 0 10px; font-size:1.05rem; max-width:46ch; }
+  .cierre .acciones{ display:flex; flex-direction:column; gap:16px; align-items:stretch; }
+  .cierre .btn{ box-shadow:5px 5px 0 rgba(247,241,227,.9); border-color:var(--papel); }
+  .cierre .btn:hover{ box-shadow:7px 7px 0 rgba(247,241,227,.9); }
+  .correo{
+    font-family:"Space Mono", monospace; font-size:.95rem; text-align:center;
+  }
+  .correo a{ color:var(--papel); text-decoration:underline; text-underline-offset:4px; padding:10px 4px; display:inline-block; min-height:36px; }
+  .correo a:hover{ color:#ff7a6b; }
+
+  footer.colofon{
+    border-top:4px solid var(--tinta); position:relative; padding-top:18px; padding-bottom:34px; text-align:center;
+  }
+  footer.colofon::before{
+    content:""; position:absolute; left:0; right:0; top:3px; border-top:1.5px solid var(--tinta);
+  }
+  footer.colofon p{
+    font-family:"Space Mono", monospace; font-size:.8rem; letter-spacing:.14em;
+    text-transform:uppercase; margin:4px 0;
+  }
+  footer.colofon .f-brand{ font-family:"Archivo Black", sans-serif; font-size:1.3rem; letter-spacing:.02em; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px){
+    .colecciones{ grid-template-columns:repeat(2,1fr); }
+    .tarjeta.ancha{ grid-column:span 2; }
+    .galeria{ grid-template-columns:repeat(3,1fr); }
+    .negocio{ grid-template-columns:repeat(2,1fr); }
+    .pasos{ grid-template-columns:repeat(2,1fr); }
+    .precios-cols{ grid-template-columns:1fr; }
+    .cierre{ grid-template-columns:1fr; }
+  }
+  @media (max-width: 640px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero-foto{ min-height:380px; order:-1; }
+    .colecciones{ grid-template-columns:1fr; }
+    .tarjeta.ancha{ grid-column:span 1; }
+    .tarjeta.ancha .foto{ aspect-ratio:3/2; }
+    .galeria{ grid-template-columns:repeat(2,1fr); }
+    .negocio{ grid-template-columns:1fr; }
+    .mast-top{ justify-content:center; text-align:center; }
+    .sec-head .sec-nota{ margin-left:0; }
+    .cierre{ padding:28px 22px; }
+    .mini-fila{ grid-template-columns:repeat(5,1fr); gap:6px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .btn{ transition:none; }
+  }
+
+  .volver{
+    display:inline-flex; align-items:center; gap:8px; text-decoration:none;
+    font-family:"Space Mono", monospace; font-size:.85rem; letter-spacing:.1em; text-transform:uppercase;
+    border:3px solid var(--tinta); background:#fffdf6; box-shadow:var(--sombra-sm);
+    padding:10px 16px; min-height:44px; margin:22px 0 4px;
+  }
+  .volver:hover{ color:var(--sello); }
+  .disenos{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .disenos figure{
+    margin:0; border:3px solid var(--tinta); background:#fffdf6; box-shadow:var(--sombra-sm); overflow:hidden;
+    display:flex; flex-direction:column;
+  }
+  .disenos .d-foto{ background:var(--papel); border-bottom:3px solid var(--tinta); }
+  .disenos .d-foto img{ width:100%; height:auto; }
+  .disenos figcaption{
+    font-family:"Space Mono", monospace; font-size:.78rem; letter-spacing:.05em;
+    text-transform:uppercase; padding:10px 12px; margin-top:auto;
+  }
+  .intro-col{ max-width:64ch; font-size:1.05rem; margin:0 0 26px; }
+  @media (max-width: 960px){ .disenos{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width: 560px){ .disenos{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<header class="masthead wrap">
+  <div class="mast-top">
+    <span>Colección de la casa</span>
+    <span>Edición de la casa</span>
+    <span>Hyattsville, Maryland</span>
+  </div>
+  <div class="rule-double"></div>
+  <p class="brand">Imprímelo<span class="punto">.</span></p>
+  <p class="brand-sub">Print &amp; Design Studio</p>
+  <div class="rule-double-b"></div>
+  <a class="volver" href="index.html">← Volver al catálogo</a>
+</header>
+
+<section class="bloque wrap">
+  <div class="sec-head">
+    <span class="sec-num">Colección</span>
+    <h2>Refranes de la Abuela</h2>
+    <span class="sec-nota">27 imágenes · 15 diseños</span>
+  </div>
+  <p class="intro-col">Los dichos de siempre, ilustrados como se merecen: la sabiduría de la cocina de abuela, en camiseta. 15 diseños de la casa.</p>
+  <div class="disenos">
+    <figure>
+      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-01.jpg" alt="«Barriga llena, corazón contento»" /></div>
+      <figcaption>«Barriga llena, corazón contento»</figcaption>
+    </figure>
+    <figure>
+      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-02.jpg" alt="«Al que no quiere caldo, se le dan tres tazas»" /></div>
+      <figcaption>«Al que no quiere caldo, se le dan tres tazas»</figcaption>
+    </figure>
+    <figure>
+      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-03.jpg" alt="«La abuela siempre tiene la razón»" /></div>
+      <figcaption>«La abuela siempre tiene la razón»</figcaption>
+    </figure>
+    <figure>
+      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-04.jpg" alt="«El que madruga, Dios lo ayuda»" /></div>
+      <figcaption>«El que madruga, Dios lo ayuda»</figcaption>
+    </figure>
+    <figure>
+      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-05.jpg" alt="«No hay mal que por bien no venga»" /></div>
+      <figcaption>«No hay mal que por bien no venga»</figcaption>
+    </figure>
+    <figure>
+      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-06.jpg" alt="«Más sabe el diablo por viejo que por diablo»" /></div>
+      <figcaption>«Más sabe el diablo por viejo que por diablo»</figcaption>
+    </figure>
+    <figure>
+      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-07.jpg" alt="«Dime con quién andas y te diré quién eres»" /></div>
+      <figcaption>«Dime con quién andas y te diré quién eres»</figcaption>
+    </figure>
+    <figure>
+      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-08.jpg" alt="«En boca cerrada no entran moscas»" /></div>
+      <figcaption>«En boca cerrada no entran moscas»</figcaption>
+    </figure>
+    <figure>
+      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-09.jpg" alt="«Camarón que se duerme, se lo lleva la corriente»" /></div>
+      <figcaption>«Camarón que se duerme, se lo lleva la corriente»</figcaption>
+    </figure>
+    <figure>
+      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-10.jpg" alt="«No dejes para mañana lo que puedes hacer hoy»" /></div>
+      <figcaption>«No dejes para mañana lo que puedes hacer hoy»</figcaption>
+    </figure>
+    <figure>
+      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-11.jpg" alt="«Al mal tiempo, buena cara»" /></div>
+      <figcaption>«Al mal tiempo, buena cara»</figcaption>
+    </figure>
+    <figure>
+      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-12.jpg" alt="«La ropa sucia se lava en casa»" /></div>
+      <figcaption>«La ropa sucia se lava en casa»</figcaption>
+    </figure>
+    <figure>
+      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-13.jpg" alt="«A caballo regalado no se le mira el diente»" /></div>
+      <figcaption>«A caballo regalado no se le mira el diente»</figcaption>
+    </figure>
+    <figure>
+      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-14.jpg" alt="«Más vale tarde que nunca»" /></div>
+      <figcaption>«Más vale tarde que nunca»</figcaption>
+    </figure>
+    <figure>
+      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-15.jpg" alt="«Dios aprieta, pero no ahoga»" /></div>
+      <figcaption>«Dios aprieta, pero no ahoga»</figcaption>
+    </figure>
+    <figure>
+      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-16.jpg" alt="Mockup · «Barriga llena» en camiseta negra" /></div>
+      <figcaption>Mockup · «Barriga llena» en camiseta negra</figcaption>
+    </figure>
+    <figure>
+      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-17.jpg" alt="Mockup · «La abuela siempre tiene la razón» en camiseta" /></div>
+      <figcaption>Mockup · «La abuela siempre tiene la razón» en camiseta</figcaption>
+    </figure>
+    <figure>
+      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-18.jpg" alt="Mockup · Refrán 01 en camiseta" /></div>
+      <figcaption>Mockup · Refrán 01 en camiseta</figcaption>
+    </figure>
+    <figure>
+      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-19.jpg" alt="Mockup · Refrán 02 en camiseta" /></div>
+      <figcaption>Mockup · Refrán 02 en camiseta</figcaption>
+    </figure>
+    <figure>
+      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-20.jpg" alt="Mockup · Refrán 03 en camiseta" /></div>
+      <figcaption>Mockup · Refrán 03 en camiseta</figcaption>
+    </figure>
+    <figure>
+      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-21.jpg" alt="Mockup · Refrán 04 en camiseta" /></div>
+      <figcaption>Mockup · Refrán 04 en camiseta</figcaption>
+    </figure>
+    <figure>
+      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-22.jpg" alt="Mockup · Refrán 05 en camiseta" /></div>
+      <figcaption>Mockup · Refrán 05 en camiseta</figcaption>
+    </figure>
+    <figure>
+      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-23.jpg" alt="Mockup · Refrán 06 en camiseta" /></div>
+      <figcaption>Mockup · Refrán 06 en camiseta</figcaption>
+    </figure>
+    <figure>
+      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-24.jpg" alt="Mockup · Refrán 07 en camiseta" /></div>
+      <figcaption>Mockup · Refrán 07 en camiseta</figcaption>
+    </figure>
+    <figure>
+      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-25.jpg" alt="Mockup · Refrán 08 en camiseta" /></div>
+      <figcaption>Mockup · Refrán 08 en camiseta</figcaption>
+    </figure>
+    <figure>
+      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-26.jpg" alt="Mockup · Refrán 09 en camiseta" /></div>
+      <figcaption>Mockup · Refrán 09 en camiseta</figcaption>
+    </figure>
+    <figure>
+      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-27.jpg" alt="Mockup · Refrán 10 en camiseta" /></div>
+      <figcaption>Mockup · Refrán 10 en camiseta</figcaption>
+    </figure>
+  </div>
+  <a class="volver" href="index.html">← Volver al catálogo</a>
+</section>
+
+<section class="wrap" id="pedido">
+  <div class="cierre">
+    <div>
+      <h2>¿Listo? Tu mockup es <span class="rojo">gratis</span></h2>
+      <p>Llena el formulario con el diseño que quieres — de una colección de la casa o el tuyo propio — y en 24 horas recibes tu mockup, sin costo y sin compromiso. Solo pagas cuando lo apruebas.</p>
+      <p>¿Prefieres escribirnos primero? Estamos a un correo de distancia.</p>
+    </div>
+    <div class="acciones">
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScYs2pQ9-uEpa0z6Ky36sbgb3EQeoxmHu4Wjmh9nI6Z9KWctw/viewform" target="_blank" rel="noopener">Pedir mi mockup gratis</a>
+      <p class="correo">Escríbenos a<br /><a href="mailto:swingbravo@gmail.com">swingbravo@gmail.com</a></p>
+    </div>
+  </div>
+</section>
+
+<footer class="colofon wrap">
+  <p class="f-brand">Imprímelo.</p>
+  <p>Print &amp; Design Studio · Hyattsville, Maryland</p>
+  <p>Catálogo oficial de la casa</p>
+</footer>
+
+</body>
+</html>
