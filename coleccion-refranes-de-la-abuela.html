@@ -303,6 +303,22 @@
   @media (max-width: 960px){ .disenos{ grid-template-columns:repeat(2,1fr); } }
   @media (max-width: 560px){ .disenos{ grid-template-columns:1fr; } }
 </style>
+
+  /* ---------- Productos con compra ---------- */
+  .productos{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+  .producto{ border:3px solid var(--tinta); background:#fffdf6; box-shadow:var(--sombra-sm); display:flex; flex-direction:column; overflow:hidden; }
+  .producto .p-foto{ border-bottom:3px solid var(--tinta); background:var(--papel-2); }
+  .producto .p-foto img{ width:100%; height:auto; }
+  .producto .p-cuerpo{ padding:16px 18px 18px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .producto h3{ font-family:"Archivo Black", sans-serif; text-transform:uppercase; font-size:1.1rem; line-height:1.2; margin:0; }
+  .producto .p-desc{ margin:0; font-size:.94rem; }
+  .producto .p-opciones{ font-family:"Space Mono", monospace; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; opacity:.8; }
+  .producto .p-precios{ margin-top:auto; border-top:2px dotted rgba(22,40,63,.5); padding-top:10px; display:flex; flex-direction:column; gap:3px; font-family:"Space Mono", monospace; font-size:.92rem; }
+  .producto .p-precios .fila{ display:flex; justify-content:space-between; gap:10px; }
+  .producto .p-precios .precio{ font-weight:700; font-size:1.05rem; white-space:nowrap; }
+  .producto .btn{ margin-top:12px; font-size:.95rem; padding:13px 18px; }
+  @media (max-width: 960px){ .productos{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width: 560px){ .productos{ grid-template-columns:1fr; } }
 </head>
 <body>
 
@@ -323,119 +339,217 @@
   <div class="sec-head">
     <span class="sec-num">Colección</span>
     <h2>Refranes de la Abuela</h2>
-    <span class="sec-nota">27 imágenes · 15 diseños</span>
+    <span class="sec-nota">15 diseños · En venta</span>
   </div>
-  <p class="intro-col">Los dichos de siempre, ilustrados como se merecen: la sabiduría de la cocina de abuela, en camiseta. 15 diseños de la casa.</p>
-  <div class="disenos">
-    <figure>
-      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-01.jpg" alt="«Barriga llena, corazón contento»" /></div>
-      <figcaption>«Barriga llena, corazón contento»</figcaption>
-    </figure>
-    <figure>
-      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-02.jpg" alt="«Al que no quiere caldo, se le dan tres tazas»" /></div>
-      <figcaption>«Al que no quiere caldo, se le dan tres tazas»</figcaption>
-    </figure>
-    <figure>
-      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-03.jpg" alt="«La abuela siempre tiene la razón»" /></div>
-      <figcaption>«La abuela siempre tiene la razón»</figcaption>
-    </figure>
-    <figure>
-      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-04.jpg" alt="«El que madruga, Dios lo ayuda»" /></div>
-      <figcaption>«El que madruga, Dios lo ayuda»</figcaption>
-    </figure>
-    <figure>
-      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-05.jpg" alt="«No hay mal que por bien no venga»" /></div>
-      <figcaption>«No hay mal que por bien no venga»</figcaption>
-    </figure>
-    <figure>
-      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-06.jpg" alt="«Más sabe el diablo por viejo que por diablo»" /></div>
-      <figcaption>«Más sabe el diablo por viejo que por diablo»</figcaption>
-    </figure>
-    <figure>
-      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-07.jpg" alt="«Dime con quién andas y te diré quién eres»" /></div>
-      <figcaption>«Dime con quién andas y te diré quién eres»</figcaption>
-    </figure>
-    <figure>
-      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-08.jpg" alt="«En boca cerrada no entran moscas»" /></div>
-      <figcaption>«En boca cerrada no entran moscas»</figcaption>
-    </figure>
-    <figure>
-      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-09.jpg" alt="«Camarón que se duerme, se lo lleva la corriente»" /></div>
-      <figcaption>«Camarón que se duerme, se lo lleva la corriente»</figcaption>
-    </figure>
-    <figure>
-      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-10.jpg" alt="«No dejes para mañana lo que puedes hacer hoy»" /></div>
-      <figcaption>«No dejes para mañana lo que puedes hacer hoy»</figcaption>
-    </figure>
-    <figure>
-      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-11.jpg" alt="«Al mal tiempo, buena cara»" /></div>
-      <figcaption>«Al mal tiempo, buena cara»</figcaption>
-    </figure>
-    <figure>
-      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-12.jpg" alt="«La ropa sucia se lava en casa»" /></div>
-      <figcaption>«La ropa sucia se lava en casa»</figcaption>
-    </figure>
-    <figure>
-      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-13.jpg" alt="«A caballo regalado no se le mira el diente»" /></div>
-      <figcaption>«A caballo regalado no se le mira el diente»</figcaption>
-    </figure>
-    <figure>
-      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-14.jpg" alt="«Más vale tarde que nunca»" /></div>
-      <figcaption>«Más vale tarde que nunca»</figcaption>
-    </figure>
-    <figure>
-      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-15.jpg" alt="«Dios aprieta, pero no ahoga»" /></div>
-      <figcaption>«Dios aprieta, pero no ahoga»</figcaption>
-    </figure>
-    <figure>
-      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-16.jpg" alt="Mockup · «Barriga llena» en camiseta negra" /></div>
-      <figcaption>Mockup · «Barriga llena» en camiseta negra</figcaption>
-    </figure>
-    <figure>
-      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-17.jpg" alt="Mockup · «La abuela siempre tiene la razón» en camiseta" /></div>
-      <figcaption>Mockup · «La abuela siempre tiene la razón» en camiseta</figcaption>
-    </figure>
-    <figure>
-      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-18.jpg" alt="Mockup · Refrán 01 en camiseta" /></div>
-      <figcaption>Mockup · Refrán 01 en camiseta</figcaption>
-    </figure>
-    <figure>
-      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-19.jpg" alt="Mockup · Refrán 02 en camiseta" /></div>
-      <figcaption>Mockup · Refrán 02 en camiseta</figcaption>
-    </figure>
-    <figure>
-      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-20.jpg" alt="Mockup · Refrán 03 en camiseta" /></div>
-      <figcaption>Mockup · Refrán 03 en camiseta</figcaption>
-    </figure>
-    <figure>
-      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-21.jpg" alt="Mockup · Refrán 04 en camiseta" /></div>
-      <figcaption>Mockup · Refrán 04 en camiseta</figcaption>
-    </figure>
-    <figure>
-      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-22.jpg" alt="Mockup · Refrán 05 en camiseta" /></div>
-      <figcaption>Mockup · Refrán 05 en camiseta</figcaption>
-    </figure>
-    <figure>
-      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-23.jpg" alt="Mockup · Refrán 06 en camiseta" /></div>
-      <figcaption>Mockup · Refrán 06 en camiseta</figcaption>
-    </figure>
-    <figure>
-      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-24.jpg" alt="Mockup · Refrán 07 en camiseta" /></div>
-      <figcaption>Mockup · Refrán 07 en camiseta</figcaption>
-    </figure>
-    <figure>
-      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-25.jpg" alt="Mockup · Refrán 08 en camiseta" /></div>
-      <figcaption>Mockup · Refrán 08 en camiseta</figcaption>
-    </figure>
-    <figure>
-      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-26.jpg" alt="Mockup · Refrán 09 en camiseta" /></div>
-      <figcaption>Mockup · Refrán 09 en camiseta</figcaption>
-    </figure>
-    <figure>
-      <div class="d-foto"><img src="disenos/refranes-de-la-abuela-27.jpg" alt="Mockup · Refrán 10 en camiseta" /></div>
-      <figcaption>Mockup · Refrán 10 en camiseta</figcaption>
-    </figure>
+  <p class="intro-col">Los dichos de siempre, ilustrados como se merecen: la sabiduría de la cocina de abuela, en camiseta y sudadera. Escoge tu diseño, tu talla y tu color — cada pieza se hace a pedido.</p>
+  <div class="productos">
+    <article class="producto">
+      <div class="p-foto"><img src="disenos/refranes-de-la-abuela-16.jpg" alt="Camiseta «Barriga llena, corazón contento» — Dichos de Abuela" loading="lazy" /></div>
+      <div class="p-cuerpo">
+        <h3>«Barriga llena, corazón contento»</h3>
+        <p class="p-desc">La ley más deliciosa de la vida según la abuela, sirviendo orgullosa su plato humeante.</p>
+        <p class="p-opciones">Tallas XS–5XL · Negra, borgoña, azul marino, verde oscuro, carbón, mostaza</p>
+        <div class="p-precios">
+          <div class="fila"><span>Camiseta</span><span class="precio">$29.95</span></div>
+          <div class="fila"><span>Sudadera</span><span class="precio">$44.95</span></div>
+        </div>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc-4ZQZZb-IESVmXpDvvMwkER3Zz7Q5NZl2H5gi_hgcsTwXNg/viewform" target="_blank" rel="noopener">Ordenar este diseño</a>
+      </div>
+    </article>
+    <article class="producto">
+      <div class="p-foto"><img src="disenos/refranes-de-la-abuela-02.jpg" alt="Camiseta «Al que no quiere caldo, se le dan tres tazas» — Dichos de Abuela" loading="lazy" /></div>
+      <div class="p-cuerpo">
+        <h3>«Al que no quiere caldo, se le dan tres tazas»</h3>
+        <p class="p-desc">¿Dijiste que no querías caldo? Felicidades: ahora te tocan TRES tazas.</p>
+        <p class="p-opciones">Tallas XS–5XL · Negra, borgoña, azul marino, verde oscuro, carbón, mostaza <span>· Diseño (mockup al ordenar)</span></p>
+        <div class="p-precios">
+          <div class="fila"><span>Camiseta</span><span class="precio">$29.95</span></div>
+          <div class="fila"><span>Sudadera</span><span class="precio">$44.95</span></div>
+        </div>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc-4ZQZZb-IESVmXpDvvMwkER3Zz7Q5NZl2H5gi_hgcsTwXNg/viewform" target="_blank" rel="noopener">Ordenar este diseño</a>
+      </div>
+    </article>
+    <article class="producto">
+      <div class="p-foto"><img src="disenos/refranes-de-la-abuela-17.jpg" alt="Camiseta «La abuela siempre tiene la razón» — Dichos de Abuela" loading="lazy" /></div>
+      <div class="p-cuerpo">
+        <h3>«La abuela siempre tiene la razón»</h3>
+        <p class="p-desc">No es un debate, es ley de la casa — con su corona, porque ella es la reina.</p>
+        <p class="p-opciones">Tallas XS–5XL · Negra, borgoña, azul marino, verde oscuro, carbón, mostaza</p>
+        <div class="p-precios">
+          <div class="fila"><span>Camiseta</span><span class="precio">$29.95</span></div>
+          <div class="fila"><span>Sudadera</span><span class="precio">$44.95</span></div>
+        </div>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc-4ZQZZb-IESVmXpDvvMwkER3Zz7Q5NZl2H5gi_hgcsTwXNg/viewform" target="_blank" rel="noopener">Ordenar este diseño</a>
+      </div>
+    </article>
+    <article class="producto">
+      <div class="p-foto"><img src="disenos/refranes-de-la-abuela-04.jpg" alt="Camiseta «El que madruga, Dios lo ayuda» — Dichos de Abuela" loading="lazy" /></div>
+      <div class="p-cuerpo">
+        <h3>«El que madruga, Dios lo ayuda»</h3>
+        <p class="p-desc">La sabiduría de la abuela al amanecer, con el gallo cantando sobre la cerca.</p>
+        <p class="p-opciones">Tallas XS–5XL · Negra, borgoña, azul marino, verde oscuro, carbón, mostaza <span>· Diseño (mockup al ordenar)</span></p>
+        <div class="p-precios">
+          <div class="fila"><span>Camiseta</span><span class="precio">$27.95</span></div>
+          <div class="fila"><span>Sudadera</span><span class="precio">$44.95</span></div>
+        </div>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc-4ZQZZb-IESVmXpDvvMwkER3Zz7Q5NZl2H5gi_hgcsTwXNg/viewform" target="_blank" rel="noopener">Ordenar este diseño</a>
+      </div>
+    </article>
+    <article class="producto">
+      <div class="p-foto"><img src="disenos/refranes-de-la-abuela-05.jpg" alt="Camiseta «No hay mal que por bien no venga» — Dichos de Abuela" loading="lazy" /></div>
+      <div class="p-cuerpo">
+        <h3>«No hay mal que por bien no venga»</h3>
+        <p class="p-desc">El dicho más consolador de la abuela: el sol siempre sale tras las nubes.</p>
+        <p class="p-opciones">Tallas XS–5XL · Negra, borgoña, azul marino, verde oscuro, carbón, mostaza <span>· Diseño (mockup al ordenar)</span></p>
+        <div class="p-precios">
+          <div class="fila"><span>Camiseta</span><span class="precio">$27.95</span></div>
+          <div class="fila"><span>Sudadera</span><span class="precio">$44.95</span></div>
+        </div>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc-4ZQZZb-IESVmXpDvvMwkER3Zz7Q5NZl2H5gi_hgcsTwXNg/viewform" target="_blank" rel="noopener">Ordenar este diseño</a>
+      </div>
+    </article>
+    <article class="producto">
+      <div class="p-foto"><img src="disenos/refranes-de-la-abuela-18.jpg" alt="Camiseta «Más sabe el diablo por viejo que por diablo» — Dichos de Abuela" loading="lazy" /></div>
+      <div class="p-cuerpo">
+        <h3>«Más sabe el diablo por viejo que por diablo»</h3>
+        <p class="p-desc">El respeto máximo por la experiencia: el diablito viejito en su mecedora, que ya lo vio TODO.</p>
+        <p class="p-opciones">Tallas XS–5XL · Negra, borgoña, azul marino, verde oscuro, carbón, mostaza</p>
+        <div class="p-precios">
+          <div class="fila"><span>Camiseta</span><span class="precio">$29.95</span></div>
+          <div class="fila"><span>Sudadera</span><span class="precio">$44.95</span></div>
+        </div>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc-4ZQZZb-IESVmXpDvvMwkER3Zz7Q5NZl2H5gi_hgcsTwXNg/viewform" target="_blank" rel="noopener">Ordenar este diseño</a>
+      </div>
+    </article>
+    <article class="producto">
+      <div class="p-foto"><img src="disenos/refranes-de-la-abuela-19.jpg" alt="Camiseta «Dime con quién andas y te diré quién eres» — Dichos de Abuela" loading="lazy" /></div>
+      <div class="p-cuerpo">
+        <h3>«Dime con quién andas y te diré quién eres»</h3>
+        <p class="p-desc">La advertencia de la abuela sobre tus amistades: la ovejita feliz entre los lobos motorizados.</p>
+        <p class="p-opciones">Tallas XS–5XL · Negra, borgoña, azul marino, verde oscuro, carbón, mostaza</p>
+        <div class="p-precios">
+          <div class="fila"><span>Camiseta</span><span class="precio">$29.95</span></div>
+          <div class="fila"><span>Sudadera</span><span class="precio">$44.95</span></div>
+        </div>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc-4ZQZZb-IESVmXpDvvMwkER3Zz7Q5NZl2H5gi_hgcsTwXNg/viewform" target="_blank" rel="noopener">Ordenar este diseño</a>
+      </div>
+    </article>
+    <article class="producto">
+      <div class="p-foto"><img src="disenos/refranes-de-la-abuela-20.jpg" alt="Camiseta «En boca cerrada no entran moscas» — Dichos de Abuela" loading="lazy" /></div>
+      <div class="p-cuerpo">
+        <h3>«En boca cerrada no entran moscas»</h3>
+        <p class="p-desc">La regla de oro pa' saber cuándo callar — con la boca cerrada con zíper.</p>
+        <p class="p-opciones">Tallas XS–5XL · Negra, borgoña, azul marino, verde oscuro, carbón, mostaza</p>
+        <div class="p-precios">
+          <div class="fila"><span>Camiseta</span><span class="precio">$29.95</span></div>
+          <div class="fila"><span>Sudadera</span><span class="precio">$44.95</span></div>
+        </div>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc-4ZQZZb-IESVmXpDvvMwkER3Zz7Q5NZl2H5gi_hgcsTwXNg/viewform" target="_blank" rel="noopener">Ordenar este diseño</a>
+      </div>
+    </article>
+    <article class="producto">
+      <div class="p-foto"><img src="disenos/refranes-de-la-abuela-21.jpg" alt="Camiseta «Camarón que se duerme, se lo lleva la corriente» — Dichos de Abuela" loading="lazy" /></div>
+      <div class="p-cuerpo">
+        <h3>«Camarón que se duerme, se lo lleva la corriente»</h3>
+        <p class="p-desc">La llamada de atención de la abuela contra dormirse en la vida, con su camaroncito en la hamaquita.</p>
+        <p class="p-opciones">Tallas XS–5XL · Negra, borgoña, azul marino, verde oscuro, carbón, mostaza</p>
+        <div class="p-precios">
+          <div class="fila"><span>Camiseta</span><span class="precio">$29.95</span></div>
+          <div class="fila"><span>Sudadera</span><span class="precio">$44.95</span></div>
+        </div>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc-4ZQZZb-IESVmXpDvvMwkER3Zz7Q5NZl2H5gi_hgcsTwXNg/viewform" target="_blank" rel="noopener">Ordenar este diseño</a>
+      </div>
+    </article>
+    <article class="producto">
+      <div class="p-foto"><img src="disenos/refranes-de-la-abuela-22.jpg" alt="Camiseta «No dejes pa' mañana lo que puedas hacer hoy» — Dichos de Abuela" loading="lazy" /></div>
+      <div class="p-cuerpo">
+        <h3>«No dejes pa' mañana lo que puedas hacer hoy»</h3>
+        <p class="p-desc">El himno de la abuela contra la procrastinación: ella lo resuelve HOY.</p>
+        <p class="p-opciones">Tallas XS–5XL · Negra, borgoña, azul marino, verde oscuro, carbón, mostaza</p>
+        <div class="p-precios">
+          <div class="fila"><span>Camiseta</span><span class="precio">$29.95</span></div>
+          <div class="fila"><span>Sudadera</span><span class="precio">$44.95</span></div>
+        </div>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc-4ZQZZb-IESVmXpDvvMwkER3Zz7Q5NZl2H5gi_hgcsTwXNg/viewform" target="_blank" rel="noopener">Ordenar este diseño</a>
+      </div>
+    </article>
+    <article class="producto">
+      <div class="p-foto"><img src="disenos/refranes-de-la-abuela-23.jpg" alt="Camiseta «A mal tiempo, buena cara» — Dichos de Abuela" loading="lazy" /></div>
+      <div class="p-cuerpo">
+        <h3>«A mal tiempo, buena cara»</h3>
+        <p class="p-desc">La receta de optimismo de la abuela: sonrisa y sombrilla de arcoíris en plena tormenta.</p>
+        <p class="p-opciones">Tallas XS–5XL · Negra, borgoña, azul marino, verde oscuro, carbón, mostaza</p>
+        <div class="p-precios">
+          <div class="fila"><span>Camiseta</span><span class="precio">$29.95</span></div>
+          <div class="fila"><span>Sudadera</span><span class="precio">$44.95</span></div>
+        </div>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc-4ZQZZb-IESVmXpDvvMwkER3Zz7Q5NZl2H5gi_hgcsTwXNg/viewform" target="_blank" rel="noopener">Ordenar este diseño</a>
+      </div>
+    </article>
+    <article class="producto">
+      <div class="p-foto"><img src="disenos/refranes-de-la-abuela-24.jpg" alt="Camiseta «La ropa sucia se lava en casa» — Dichos de Abuela" loading="lazy" /></div>
+      <div class="p-cuerpo">
+        <h3>«La ropa sucia se lava en casa»</h3>
+        <p class="p-desc">La ley de la abuela sobre la privacidad de la familia: lo de la casa se queda en la casa.</p>
+        <p class="p-opciones">Tallas XS–5XL · Negra, borgoña, azul marino, verde oscuro, carbón, mostaza</p>
+        <div class="p-precios">
+          <div class="fila"><span>Camiseta</span><span class="precio">$29.95</span></div>
+          <div class="fila"><span>Sudadera</span><span class="precio">$44.95</span></div>
+        </div>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc-4ZQZZb-IESVmXpDvvMwkER3Zz7Q5NZl2H5gi_hgcsTwXNg/viewform" target="_blank" rel="noopener">Ordenar este diseño</a>
+      </div>
+    </article>
+    <article class="producto">
+      <div class="p-foto"><img src="disenos/refranes-de-la-abuela-25.jpg" alt="Camiseta «A caballo regalado no se le mira el diente» — Dichos de Abuela" loading="lazy" /></div>
+      <div class="p-cuerpo">
+        <h3>«A caballo regalado no se le mira el diente»</h3>
+        <p class="p-desc">La lección de gratitud de la abuela, con la sonrisa de dientes más grande que has visto.</p>
+        <p class="p-opciones">Tallas XS–5XL · Negra, borgoña, azul marino, verde oscuro, carbón, mostaza</p>
+        <div class="p-precios">
+          <div class="fila"><span>Camiseta</span><span class="precio">$29.95</span></div>
+          <div class="fila"><span>Sudadera</span><span class="precio">$44.95</span></div>
+        </div>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc-4ZQZZb-IESVmXpDvvMwkER3Zz7Q5NZl2H5gi_hgcsTwXNg/viewform" target="_blank" rel="noopener">Ordenar este diseño</a>
+      </div>
+    </article>
+    <article class="producto">
+      <div class="p-foto"><img src="disenos/refranes-de-la-abuela-26.jpg" alt="Camiseta «Más vale tarde que nunca» — Dichos de Abuela" loading="lazy" /></div>
+      <div class="p-cuerpo">
+        <h3>«Más vale tarde que nunca»</h3>
+        <p class="p-desc">El consuelo pa' todo el que llega tarde: la tortuguita cruza la meta con su medalla de oro.</p>
+        <p class="p-opciones">Tallas XS–5XL · Negra, borgoña, azul marino, verde oscuro, carbón, mostaza</p>
+        <div class="p-precios">
+          <div class="fila"><span>Camiseta</span><span class="precio">$29.95</span></div>
+          <div class="fila"><span>Sudadera</span><span class="precio">$44.95</span></div>
+        </div>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc-4ZQZZb-IESVmXpDvvMwkER3Zz7Q5NZl2H5gi_hgcsTwXNg/viewform" target="_blank" rel="noopener">Ordenar este diseño</a>
+      </div>
+    </article>
+    <article class="producto">
+      <div class="p-foto"><img src="disenos/refranes-de-la-abuela-27.jpg" alt="Camiseta «Dios aprieta, pero no ahoga» — Dichos de Abuela" loading="lazy" /></div>
+      <div class="p-cuerpo">
+        <h3>«Dios aprieta, pero no ahoga»</h3>
+        <p class="p-desc">El dicho de fe más esperanzador de la abuela pa' las temporadas duras: Él te sostiene.</p>
+        <p class="p-opciones">Tallas XS–5XL · Negra, borgoña, azul marino, verde oscuro, carbón, mostaza</p>
+        <div class="p-precios">
+          <div class="fila"><span>Camiseta</span><span class="precio">$29.95</span></div>
+          <div class="fila"><span>Sudadera</span><span class="precio">$44.95</span></div>
+        </div>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc-4ZQZZb-IESVmXpDvvMwkER3Zz7Q5NZl2H5gi_hgcsTwXNg/viewform" target="_blank" rel="noopener">Ordenar este diseño</a>
+      </div>
+    </article>
   </div>
+  
+  <div class="proceso">
+    <h2>Cómo funciona tu pedido</h2>
+    <ol class="pasos">
+      <li><span class="num">1</span><strong>Escoges tu diseño</strong><p>Elige el diseño, la prenda, la talla y el color en el formulario de pedido.</p></li>
+      <li><span class="num">2</span><strong>Mockup gratis</strong><p>En 24 horas recibes tu mockup y el enlace de pago seguro con el total exacto.</p></li>
+      <li><span class="num">3</span><strong>Pagas al aprobar</strong><p>Solo pagas cuando apruebas el mockup. Sin aprobación, no hay cobro.</p></li>
+      <li><span class="num">4</span><strong>Lo producimos y va pa' tu casa</strong><p>Cada pieza se hace a pedido y te la enviamos.</p></li>
+    </ol>
+  </div>
+
   <a class="volver" href="index.html">← Volver al catálogo</a>
 </section>
 
@@ -443,11 +557,11 @@
   <div class="cierre">
     <div>
       <h2>¿Listo? Tu mockup es <span class="rojo">gratis</span></h2>
-      <p>Llena el formulario con el diseño que quieres — de una colección de la casa o el tuyo propio — y en 24 horas recibes tu mockup, sin costo y sin compromiso. Solo pagas cuando lo apruebas.</p>
+      <p>Llena el formulario con el diseño que quieres y en 24 horas recibes tu mockup, sin costo y sin compromiso. Solo pagas cuando lo apruebas.</p>
       <p>¿Prefieres escribirnos primero? Estamos a un correo de distancia.</p>
     </div>
     <div class="acciones">
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScYs2pQ9-uEpa0z6Ky36sbgb3EQeoxmHu4Wjmh9nI6Z9KWctw/viewform" target="_blank" rel="noopener">Pedir mi mockup gratis</a>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc-4ZQZZb-IESVmXpDvvMwkER3Zz7Q5NZl2H5gi_hgcsTwXNg/viewform" target="_blank" rel="noopener">Hacer mi pedido</a>
       <p class="correo">Escríbenos a<br /><a href="mailto:swingbravo@gmail.com">swingbravo@gmail.com</a></p>
     </div>
   </div>
